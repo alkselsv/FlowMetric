@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08131d">
+  <title>FlowMetric — проект интерфейса</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="prototype-body">
+  <input class="css-control" type="radio" name="screen" id="tab-overview" checked>
+  <input class="css-control" type="radio" name="screen" id="tab-events">
+  <input class="css-control" type="radio" name="screen" id="tab-video">
+  <input class="css-control" type="radio" name="screen" id="tab-quality">
+  <input class="css-control" type="radio" name="screen" id="tab-dashboards">
+  <input class="css-control" type="checkbox" id="modal-toggle">
+
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.3-7 4.3 14 2.4-7h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 10h12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">FLOW<span>METRIC</span></span></div>
+      <div class="site-selector"><span class="selector-icon">К1</span><span><small>Площадка</small><b>Кафе · Камера 01</b></span><svg><use href="#i-chevron"/></svg></div>
+      <nav class="nav-list">
+        <label class="nav-item" for="tab-overview"><svg><use href="#i-grid"/></svg><span>Обзор</span></label>
+        <label class="nav-item" for="tab-events"><svg><use href="#i-pulse"/></svg><span>События</span><em>9</em></label>
+        <label class="nav-item" for="tab-video"><svg><use href="#i-play"/></svg><span>Видеоразбор</span></label>
+        <label class="nav-item" for="tab-quality"><svg><use href="#i-check"/></svg><span>Качество модели</span></label>
+        <div class="nav-separator"></div>
+        <label class="nav-item" for="tab-dashboards"><svg><use href="#i-layout"/></svg><span>Дашборды</span></label>
+      </nav>
+      <div class="sidebar-note"><span class="live-dot"></span><div><b>Данные загружены</b><small>hybrid + service-local</small></div></div>
+      <div class="profile"><span>АК</span><div><b>Алексей</b><small>Администратор</small></div><svg><use href="#i-dots"/></svg></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>FlowMetric</span><svg><use href="#i-chevron"/></svg><b>Наблюдение · 05 декабря</b></div>
+        <div class="topbar-actions"><div class="period-switch"><button class="active">Текущий клип</button><button>Смена</button><button>Неделя</button></div><button class="icon-button"><svg><use href="#i-search"/></svg></button></div>
+      </header>
+
+      <section class="view prototype-view" id="view-overview">
+        <div class="page-heading"><div><h1>Операционный обзор</h1></div><label class="primary-button" for="modal-toggle"><svg><use href="#i-plus"/></svg>Новый дашборд</label></div>
+        <div class="status-strip"><div><span class="status-good"></span><b>Камера 01</b><small>1920 × 1080 · 24 FPS</small></div><div><span class="status-good"></span><b>Обработка завершена</b><small>361 кадр</small></div><div><span class="status-good"></span><b>События рассчитаны</b><small>9 событий</small></div><label for="tab-quality">Проверить качество</label></div>
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-primary" style="--fill:.82"><div class="kpi-label"><span>Посетители в наблюдении</span><span>поток</span></div><div class="kpi-value">30</div></article>
+          <article class="kpi-card" style="--fill:.08"><div class="kpi-label"><span>Среднее ожидание</span><span>SLA 120 с</span></div><div class="kpi-value">9,4 с</div></article>
+          <article class="kpi-card" style="--fill:.66"><div class="kpi-label"><span>Эпизоды обслуживания</span><span>подтверждены</span></div><div class="kpi-value">2</div></article>
+          <article class="kpi-card" style="--fill:.889"><div class="kpi-label"><span>Бизнес-события</span><span>F1 88,9%</span></div><div class="kpi-value">9</div></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel events-panel"><div class="panel-header"><div><p class="eyebrow">Хронология</p><h2>Лента событий</h2></div><label class="text-button" for="tab-events">Все события</label></div><div class="event-feed">
+            <div class="event-item"><time class="event-time">00:14</time><i class="event-node service"></i><span class="event-copy"><b class="event-title">Завершение обслуживания</b><small class="event-subtitle">Сотрудник 35 · посетитель 6</small></span><span class="event-confidence">68%</span></div>
+            <div class="event-item"><time class="event-time">00:12</time><i class="event-node service"></i><span class="event-copy"><b class="event-title">Начало обслуживания</b><small class="event-subtitle">Сотрудник 35 · посетитель 6</small></span><span class="event-confidence">68%</span></div>
+            <div class="event-item"><time class="event-time">00:12</time><i class="event-node service"></i><span class="event-copy"><b class="event-title">Завершение обслуживания</b><small class="event-subtitle">Сотрудник 8 · посетитель 14</small></span><span class="event-confidence">86%</span></div>
+            <div class="event-item"><time class="event-time">00:09</time><i class="event-node service"></i><span class="event-copy"><b class="event-title">Начало обслуживания</b><small class="event-subtitle">Сотрудник 8 · посетитель 14</small></span><span class="event-confidence">86%</span></div>
+          </div></article>
+          <article class="panel video-card"><div class="panel-header"><div><p class="eyebrow">Источник · Камера 01</p><h2>Видеоразбор</h2></div><span class="confidence-chip">размечено</span></div><div class="video-preview static-preview"><img src="assets/poster.jpg" alt="Кадр FlowMetric с трекингом людей"><label class="big-play" for="tab-video"><svg><use href="#i-play"/></svg></label><div class="video-meta"><span>00:00</span><div class="mini-track"><i class="mini-marker" style="left:8%"></i><i class="mini-marker" style="left:45%"></i><i class="mini-marker" style="left:62%"></i><i class="mini-marker" style="left:82%"></i></div><span>00:15</span></div></div><div class="video-summary"><div><b>43</b><small>ID в трекинге</small></div><div><b>5</b><small>сотрудников</small></div><div><b>2</b><small>эпизода сервиса</small></div><label for="tab-video">Открыть разбор</label></div></article>
+        </div>
+        <div class="lower-grid"><article class="panel state-panel"><div class="panel-header"><div><p class="eyebrow">Состояния посетителей</p><h2>Нагрузка по времени</h2></div><div class="legend"><span class="legend-wait">Ожидание</span><span class="legend-use">Потребление</span></div></div><div class="state-chart"><div class="state-bars prototype-bars"><div style="--w:55%;--c:92%"></div><div style="--w:48%;--c:96%"></div><div style="--w:38%;--c:94%"></div><div style="--w:33%;--c:98%"></div><div style="--w:30%;--c:95%"></div><div style="--w:18%;--c:90%"></div><div style="--w:40%;--c:97%"></div><div style="--w:36%;--c:94%"></div><div style="--w:31%;--c:98%"></div><div style="--w:22%;--c:93%"></div><div style="--w:20%;--c:96%"></div><div style="--w:42%;--c:91%"></div></div><div class="chart-axis"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div></div></article><article class="panel quality-summary"><div class="quality-score"><span><b>88,9</b><small>F1 событий</small></span></div><div><p class="eyebrow">Контроль качества</p><h2>Надёжный результат</h2><p>8 из 9 эталонных событий найдены. Ошибка времени — 0,355 с.</p><label class="secondary-button" for="tab-quality">Открыть отчёт</label></div></article></div>
+      </section>
+
+      <section class="view prototype-view" id="view-events">
+        <div class="page-heading"><div><h1>Бизнес-события</h1></div><button class="secondary-button">Экспорт CSV</button></div>
+        <div class="toolbar"><label class="search-field"><svg><use href="#i-search"/></svg><input placeholder="ID человека или тип события"></label><div class="filter-pills"><button class="active">Все</button><button>Поток</button><button>Посадка</button><button>Обслуживание</button></div><span class="result-count">9 событий</span></div>
+        <div class="event-layout"><article class="panel table-panel"><div class="data-table-head"><span>Время</span><span>Событие</span><span>Участники</span><span>Источник</span><span>Уверенность</span><span></span></div>
+          <div class="event-row selected"><span class="time-cell">00:09.250</span><span class="type-cell"><i class="type-mark service"></i>Начало обслуживания</span><span class="people-cell">8 → 14</span><span class="source-cell">Правила · высокая уверенность</span><span class="confidence-cell">85,5%</span><svg><use href="#i-chevron"/></svg></div>
+          <div class="event-row"><span class="time-cell">00:12.125</span><span class="type-cell"><i class="type-mark service"></i>Начало обслуживания</span><span class="people-cell">35 → 6</span><span class="source-cell">Локальная MLP</span><span class="confidence-cell">68,1%</span><svg><use href="#i-chevron"/></svg></div>
+          <div class="event-row"><span class="time-cell">00:06.792</span><span class="type-cell"><i class="type-mark"></i>Посадка за стол</span><span class="people-cell">ID 7</span><span class="source-cell">Правила FSM</span><span class="confidence-cell">—</span><svg><use href="#i-chevron"/></svg></div>
+          <div class="event-row"><span class="time-cell">00:02.542</span><span class="type-cell"><i class="type-mark"></i>Выход из кухни</span><span class="people-cell">ID 35</span><span class="source-cell">Правила FSM</span><span class="confidence-cell">—</span><svg><use href="#i-chevron"/></svg></div>
+          <div class="event-row"><span class="time-cell">00:01.167</span><span class="type-cell"><i class="type-mark"></i>Вход посетителя</span><span class="people-cell">ID 7</span><span class="source-cell">Правила FSM</span><span class="confidence-cell">—</span><svg><use href="#i-chevron"/></svg></div>
+        </article><aside class="panel event-detail"><div class="detail-kicker service"><i></i>обслуживание</div><h2>Начало обслуживания</h2><p>Сотрудник 8 и посетитель 14</p><dl class="detail-list"><div><dt>Время</dt><dd>00:09.250</dd></div><div><dt>Источник решения</dt><dd>Правила высокой уверенности</dd></div><div><dt>Уверенность</dt><dd>85,5%</dd></div><div><dt>Проверяющая модель</dt><dd>85,5%</dd></div></dl><label class="primary-button" for="tab-video"><svg><use href="#i-play"/></svg>Показать на видео</label></aside></div>
+      </section>
+
+      <section class="view prototype-view" id="view-video">
+        <div class="page-heading compact"><div><h1>Видеоразбор</h1></div><div class="video-toggles"><label><input type="checkbox" checked><span></span>События</label><label><input type="checkbox" checked><span></span>Акцент разметки</label></div></div>
+        <div class="video-workbench"><article class="panel player-panel"><div class="main-video-wrap"><video controls preload="metadata" poster="assets/poster.jpg"><source src="assets/tracked.mp4" type="video/mp4"></video></div><div class="timeline-ruler"><div class="ruler-events"><i class="ruler-marker" style="left:8%"></i><i class="ruler-marker" style="left:45%"></i><i class="ruler-marker service" style="left:62%"></i><i class="ruler-marker service" style="left:81%"></i><i class="ruler-marker service" style="left:96%"></i></div><div class="ruler-labels"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span><span>00:15</span></div></div></article><aside class="panel synchronized-feed"><div class="panel-header"><div><p class="eyebrow">В текущем клипе</p><h2>События</h2></div><span>00:09.250</span></div><div><div class="sync-event active"><time>00:09</time><span><b>Начало обслуживания</b><small>Сотрудник 8 · посетитель 14</small></span></div><div class="sync-event"><time>00:12</time><span><b>Завершение обслуживания</b><small>Сотрудник 8 · посетитель 14</small></span></div><div class="sync-event"><time>00:12</time><span><b>Начало обслуживания</b><small>Сотрудник 35 · посетитель 6</small></span></div><div class="sync-event"><time>00:14</time><span><b>Завершение обслуживания</b><small>Сотрудник 35 · посетитель 6</small></span></div></div></aside></div>
+      </section>
+
+      <section class="view prototype-view" id="view-quality">
+        <div class="page-heading"><div><h1>Качество модели</h1></div><span class="report-badge"><svg><use href="#i-check"/></svg>Прогон проверен</span></div>
+        <div class="quality-hero"><article class="quality-metric"><header>F1 событий<span>строгий</span></header><strong>88,9%</strong><small>8 TP · 1 FP · 1 FN</small></article><article class="quality-metric"><header>Непрерывность ReID<span>mapped</span></header><strong>91,8%</strong><small>28 сопоставленных людей</small></article><article class="quality-metric"><header>Точность ролей<span>end-to-end</span></header><strong>93,3%</strong><small>покрытие 93,3%</small></article><article class="quality-metric"><header>tIoU ожидания<span>waiting</span></header><strong>74,8%</strong><small>3 состояния сопоставлено</small></article></div>
+        <div class="quality-grid"><article class="panel"><div class="panel-header"><div><p class="eyebrow">По типам</p><h2>Точность событий</h2></div></div><div class="metric-bars"><div class="metric-bar-row"><label>Вход</label><div class="metric-bar-track"><i style="width:100%"></i></div><span>100%</span></div><div class="metric-bar-row"><label>Выход</label><div class="metric-bar-track"><i style="width:100%"></i></div><span>100%</span></div><div class="metric-bar-row"><label>Посадка</label><div class="metric-bar-track"><i style="width:67%"></i></div><span>66,7%</span></div><div class="metric-bar-row"><label>Начало сервиса</label><div class="metric-bar-track"><i style="width:100%"></i></div><span>100%</span></div><div class="metric-bar-row"><label>Конец сервиса</label><div class="metric-bar-track"><i style="width:80%"></i></div><span>80,0%</span></div></div></article><article class="panel confusion-panel"><div class="panel-header"><div><p class="eyebrow">Итог строгой оценки</p><h2>Матрица результата</h2></div></div><div id="confusion-summary"><div class="confusion-main"><div class="confusion-cell good"><b>8</b><span>верно найдено</span></div><div class="confusion-cell bad"><b>1</b><span>лишнее событие</span></div><div class="confusion-cell bad"><b>1</b><span>пропущено</span></div></div><p class="confusion-note">Средняя абсолютная ошибка временной границы — 0,355 с.</p></div></article></div>
+      </section>
+
+      <section class="view prototype-view" id="view-dashboards">
+        <div class="page-heading"><div><h1>Дашборды</h1></div><label class="primary-button" for="modal-toggle"><svg><use href="#i-plus"/></svg>Создать дашборд</label></div>
+        <div class="dashboard-layout">
+          <aside class="dashboard-library">
+            <div class="library-head"><b>Мои дашборды</b><span id="dashboard-count">0</span></div>
+            <div id="dashboard-list"></div>
+          </aside>
+          <section class="dashboard-canvas-wrap">
+            <div class="empty-dashboard" id="dashboard-empty">
+              <div class="empty-glyph"><svg><use href="#i-layout"/></svg></div>
+              <h2>Соберите рабочий экран</h2>
+              <p>Создайте дашборд и добавьте нужные показатели.</p>
+              <label class="primary-button" for="modal-toggle"><svg><use href="#i-plus"/></svg>Создать дашборд</label>
+            </div>
+            <div class="dashboard-editor" id="dashboard-editor">
+              <div class="dashboard-editor-head">
+                <div><h2 id="active-dashboard-name"></h2></div>
+                <div class="dashboard-actions">
+                  <button class="secondary-button" id="add-widget" type="button"><svg><use href="#i-plus"/></svg>Добавить виджет</button>
+                  <button class="icon-button danger" id="delete-dashboard" type="button" aria-label="Удалить дашборд"><svg><use href="#i-close"/></svg></button>
+                </div>
+              </div>
+              <div class="widget-picker" id="widget-picker"></div>
+              <div class="dashboard-grid" id="dashboard-grid"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop prototype-modal" id="dashboard-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <label class="modal-close" for="modal-toggle" aria-label="Закрыть"><svg><use href="#i-close"/></svg></label>
+      <p class="eyebrow">Новый рабочий экран</p>
+      <h2 id="modal-title">Создать дашборд</h2>
+      <p>Выберите основу — состав виджетов можно изменить позже.</p>
+      <label class="field"><span>Название</span><input id="dashboard-name" value="Контроль обслуживания" maxlength="42"></label>
+      <div class="template-label">Шаблон</div>
+      <div class="template-grid" id="template-grid">
+        <button class="template-card selected" type="button" data-template="operations"><span class="template-preview ops"></span><b>Операционный</b><small>Поток, ожидание, сервис</small></button>
+        <button class="template-card" type="button" data-template="quality"><span class="template-preview quality"></span><b>Качество</b><small>F1, роли, ReID, tIoU</small></button>
+        <button class="template-card" type="button" data-template="blank"><span class="template-preview blank"><svg><use href="#i-plus"/></svg></span><b>Пустой</b><small>С чистого листа</small></button>
+      </div>
+      <button class="primary-button modal-submit" id="create-dashboard" type="button">Создать дашборд</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
